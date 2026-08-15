@@ -17,21 +17,23 @@ class PssTokenTest extends TestCase
 {
     // phpseclib3 verify have not use 'pss_salt_length_auto' set,
     // so pss can not check std token
-    public function atestPS256Check(): void
+    public function testPS256Check(): void
     {
         $signer = new PS256();
-        $pubkey = "-----BEGIN RSA PUBLIC KEY-----
-MIIBCgKCAQEA4f5wg5l2hKsTeNem/V41fGnJm6gOdrj8ym3rFkEU/wT8RDtnSgFEZOQpHEgQ
-7JL38xUfU0Y3g6aYw9QT0hJ7mCpz9Er5qLaMXJwZxzHzAahlfA0icqabvJOMvQtzD6uQv6wP
-EyZtDTWiQi9AXwBpHssPnpYGIn20ZZuNlX2BrClciHhCPUIIZOQn/MmqTD31jSyjoQoV7Mhh
-MTATKJx2XrHhR+1DcKJzQBSTAGnpYVaqpsARap+nwRipr3nUTuxyGohBTSmjJ2usSeQXHI3b
-ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy7wIDAQAB
------END RSA PUBLIC KEY-----";
+        $pubkey = "-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4f5wg5l2hKsTeNem/V41
+fGnJm6gOdrj8ym3rFkEU/wT8RDtnSgFEZOQpHEgQ7JL38xUfU0Y3g6aYw9QT0hJ7
+mCpz9Er5qLaMXJwZxzHzAahlfA0icqabvJOMvQtzD6uQv6wPEyZtDTWiQi9AXwBp
+HssPnpYGIn20ZZuNlX2BrClciHhCPUIIZOQn/MmqTD31jSyjoQoV7MhhMTATKJx2
+XrHhR+1DcKJzQBSTAGnpYVaqpsARap+nwRipr3nUTuxyGohBTSmjJ2usSeQXHI3b
+ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy
+7wIDAQAB
+-----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb28iOiJiYXIifQ.PPG4xyDVY8ffp4CcxofNmsTDXsrVG2npdQuibLhJbv4ClyPTUtR5giNSvuxo03kB6I8VXVr0Y9X7UxhJVEoJOmULAwRWaUsDnIewQa101cVhMa6iR8X37kfFoiZ6NkS-c7henVkkQWu2HtotkEtQvN5hFlk8IevXXPmvZlhQhwzB1sGzGYnoi1zOfuL98d3BIjUjtlwii5w6gYG2AEEzp7HnHCsb3jIwUPdq86Oe6hIFjtBwduIK90ca4UqzARpcfwxHwVLMpatKask00AgGVI0ysdk0BLMjmLutquD03XbThHScC2C2_Pp4cHWgMzvbgLU2RYYZcZRKr46QeNgz9w";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzI1NiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.3UEXZ9-Wc734qhJdSbZurHBMBvNkbtXzFxElrue1Utz60VJCFgOH8NWJ6JreDuk8sOLQETCM1G8Hx4kLZ5BJBGS_KCfqIQKAZok4PWIQ2oMtU0brZxouxpAupFOsLniGbQY_KgD9wf4GzX-IpSyzRV50CEdXOTMW3soI8hGZ_x5PQLGtRY9d7ITmZNhgGgWwZTMYAPTNij8K9jpgWNzie6Kt5EkiWjYYsXDEJUDTK-77KLBDdpH07B_K4Si3oNylfVB3nVgqALUz5DMAnYMCyFAZwVSYB8CM-g7odRcXKlwhfncjNmn-aFahM0sFflyIe3n9vE896gTjMP9SAQdQWA";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
-        self::assertSame("bar", $token->claims()->get('foo'));
+        self::assertSame("joe", $token->claims()->get('iss'));
     }
     
     public function testPS256Check2(): void
@@ -89,24 +91,26 @@ ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
+        // self::assertSame("joe", $token->toString());
     }
 
-    public function atestPS384Check(): void
+    public function testPS384Check(): void
     {
         $signer = new PS384();
-        $pubkey = "-----BEGIN RSA PUBLIC KEY-----
-MIIBCgKCAQEA4f5wg5l2hKsTeNem/V41fGnJm6gOdrj8ym3rFkEU/wT8RDtnSgFEZ
-OQpHEgQ7JL38xUfU0Y3g6aYw9QT0hJ7mCpz9Er5qLaMXJwZxzHzAahlfA0icqabvJ
-OMvQtzD6uQv6wPEyZtDTWiQi9AXwBpHssPnpYGIn20ZZuNlX2BrClciHhCPUIIZOQ
-n/MmqTD31jSyjoQoV7MhhMTATKJx2XrHhR+1DcKJzQBSTAGnpYVaqpsARap+nwRip
-r3nUTuxyGohBTSmjJ2usSeQXHI3bODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW
-5SIVPfdsz5B6GlYQ5LdYKtznTuy7wIDAQAB
------END RSA PUBLIC KEY-----";
+        $pubkey = "-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9iq38O1xjiku4Dx4u419
+3fMVxmzqM9Ql4EQ7Zttp0Grcxqk28j7gtNgHvztsyoGT+NbQU+ji1rLgr0VNKRPg
+AtDABb8g9I4NqqTsj+GHuYQRewxZNKEHlajBI+KeE9OiYXmDMN5g9U66PZOdTFws
+v37ENMJ81WCYduHIzKzOS4tFzShkTtGi4wEAqJ42TXm1/0Pf16j+MIyci/27cEi7
+rHXnb/9xmF9KEwZA24g3uCbt5uK10jdmkcidoLPHP+cZ9ayvN65ta8B/juiwzkn6
+uuk8YRF798dsPnNqloIge/Mm6N+RmzGSjlqfqQQg4dQn6eU706Azo/CdRPNXnf8U
+TQIDAQAB
+-----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJhbGciOiJQUzM4NCIsInR5cCI6IkpXVCJ9.eyJmb28iOiJiYXIifQ.w7-qqgj97gK4fJsq_DCqdYQiylJjzWONvD0qWWWhqEOFk2P1eDULPnqHRnjgTXoO4HAw4YIWCsZPet7nR3Xxq4ZhMqvKW8b7KlfRTb9cH8zqFvzMmybQ4jv2hKc3bXYqVow3AoR7hN_CWXI3Dv6Kd2X5xhtxRHI6IL39oTVDUQ74LACe-9t4c3QRPuj6Pq1H4FAT2E2kW_0KOc6EQhCLWEhm2Z2__OZskDC8AiPpP8Kv4k2vB7l0IKQu8Pr4RcNBlqJdq8dA5D3hk5TLxP8V5nG1Ib80MOMMqoS3FQvSLyolFX-R_jZ3-zfq6Ebsqr0yEb0AH2CfsECF7935Pa0FKQ";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzM4NCJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.P0mJu7Ft5QPx4wduKtpkkaKrFwFO52vKKxUQp5on87O18aPt5P7iR3E5xJQtNiJbMYqX07JQU5OQ1nRrrv-ga00F61Zz5HbMF4BU8b7ixViCLnIvovohGCv5_hREQ9zknbg28H_p-htiyn46pzuriphUwIZ_oMjQWjGq1FjkLsn4oZke6aNLm-sDmYKFsv9BYf_dCQsx9nLGLWNjvtWbCzgxCk3q4deoV4hgU6W3nUUKx9Se3xrJMRISh_MG6fnLyCQ5C5S508vdWJJ5_PT1vpcu05CITry_1dIxCe9Hlf4shYt_ctKoDz9E9iSX5S4WNau0Nib7fcOKrQe_Z_W3ug";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
-        self::assertSame("bar", $token->claims()->get('foo'));
+        self::assertSame("joe", $token->claims()->get('iss'));
     }
     
     public function testPS384Check2(): void
@@ -166,22 +170,28 @@ TQIDAQAB
         self::assertSame("joe", $token->claims()->get('iss'));
     }
 
-    public function atestPS512Check(): void
+    public function testPS512Check(): void
     {
         $signer = new PS512();
-        $pubkey = "-----BEGIN RSA PUBLIC KEY-----
-MIIBCgKCAQEA4f5wg5l2hKsTeNem/V41fGnJm6gOdrj8ym3rFkEU/wT8RDtnSg
-FEZOQpHEgQ7JL38xUfU0Y3g6aYw9QT0hJ7mCpz9Er5qLaMXJwZxzHzAahlfA0i
-cqabvJOMvQtzD6uQv6wPEyZtDTWiQi9AXwBpHssPnpYGIn20ZZuNlX2BrClciH
-hCPUIIZOQn/MmqTD31jSyjoQoV7MhhMTATKJx2XrHhR+1DcKJzQBSTAGnpYVaq
-psARap+nwRipr3nUTuxyGohBTSmjJ2usSeQXHI3bODIRe1AuTyHceAbewn8b46
-2yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy7wIDAQAB
------END RSA PUBLIC KEY-----";
+        $pubkey = "-----BEGIN PUBLIC KEY-----
+MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAx09z+/e41EKvclag75E1
+jUOnmjTc1HWQkZca8YsaMg9dCaHh17mbAL3zoXAka+G9TfhBgukY8llVN0ILl4lY
+mnzymGlJbXVtaGJr5s2uAvdgyHhQM+38/YnyfgKSwwXRM6aMRvUws92BX+N+/vg7
+ZOKVMSmBRZ1JKj1+mi8jqc1laWgCb1pL1Fcb+TKZF2Tj70qctLqjhozto3BdFYUS
+do4VJz1n3/RAQGllxLubSs8yNymYd/8HJsQqWqnFuZw99ZEpwbiv5eg8J7xzGoX9
+/C2SmP2j4OCqrIT8uFGYX1k5rUmlep7vkck9hqr8E8I6KRb5V3uL4dCZBxX6xSUT
+FeXq/gq/4mI3h/LhINVa3TxO0OVKHBPMNysTBhMi115l9N1Qcgm9k5xbDFhtimg+
+2ZdzM3tXwwFL9eKjRrBjGIs66jHq6sxuerrR5kg3t2wmyEbkXBM/pwKzgqJrbD+O
+BbOQYvlupk2ynjeXhdNO4zz/R5UN1C58gDRIVoWPyA8YVMZk+Yqa7RTQ8l7b/oQr
+igG+7vChexe8w9FgLOgqV66xvhZHrMM5E66pfjJ9uFS/DMvRbHj2GpOsuWMLDzN/
+hs0KiBaQIIv4F2vl/60Wzr+CwmqfXAv19kdCmIRw7zsu6ygm8cUsFmk5NiojY+F/
+6t5Y7LwPPRAKY3HotqrvgAkCAwEAAQ==
+-----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJhbGciOiJQUzUxMiIsInR5cCI6IkpXVCJ9.eyJmb28iOiJiYXIifQ.GX1HWGzFaJevuSLavqqFYaW8_TpvcjQ8KfC5fXiSDzSiT9UD9nB_ikSmDNyDILNdtjZLSvVKfXxZJqCfefxAtiozEDDdJthZ-F0uO4SPFHlGiXszvKeodh7BuTWRI2wL9-ZO4mFa8nq3GMeQAfo9cx11i7nfN8n2YNQ9SHGovG7_T_AvaMZB_jT6jkDHpwGR9mz7x1sycckEo6teLdHRnH_ZdlHlxqknmyTu8Odr5Xh0sJFOL8BepWbbvIIn-P161rRHHiDWFv6nhlHwZnVzjx7HQrWSGb6-s2cdLie9QL_8XaMcUpjLkfOMKkDOfHo6AvpL7Jbwi83Z2ZTHjJWB-A";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzUxMiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.B1jdZY3WIYh20jvjGEd_KTxMUrYmjRzGMsfSlXlpDaPUzNMUy7hhqCmSWHLUuROMQGrzZw4on3Dycp4RNBjOcqlCv0FT7cNKRwICwA3goOlfJ5D1Wnyt22SFrBcqyH0Ju-uv0B8QB6WjUdWhZIWR2u9esO3u2bcT3Z4ZL_1x01IveFPWLJpzzxKNL66MX376afv9t8fe19uTyLruT60t3tR3uAOoFxuEIVvzhGjSBPB124CZMf1SSAKwZ6sbm22OrhBIOqw9adYmWqqXjYCvbztp985joAJiYm2gPY3Zr7PXXyoR6h-_jSABjFiGkFoULljfTui8voAqFo3XphWcmNGylYIKlx2DQXofZ9iY9lhFHeGvuW2rgdKR07VLOiJlRoZZ9gHeVEvt2z8RQ4eXMoDKe2Cc40KV1L9fnpsTFFzqEh3ebl5g5DX0snGGWjp6egnPucvyTUwVwDTMwdgCmFcKgQeAgHBetdmUJQ2aMknFyokTsap8lijbeQGsYPh5kltRAUfuwzo3f3uNyhEHiFuHH0-ZItNOijD6F2-5aK3eOJof9o5QTskb8LyPosKaGnvFI6YcGy70SIPjtXNQRG6_y6i4BHaqv6HnHfKvUyDGO2Oa3fJzKIGReFXOhE-ZgPmOCVInE_VCDr0Az56kHQavEpzj63h8X0Q-LumPGX8";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
-        self::assertSame("bar", $token->claims()->get('foo'));
+        self::assertSame("joe", $token->claims()->get('iss'));
     }
     
     public function testPS512Check2(): void
