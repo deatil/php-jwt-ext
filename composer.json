@@ -1,0 +1,39 @@
+{
+    "name": "deatil/php-jwt-ext",
+    "description": "A ext library to work with JSON Web Token and JSON Web Signature.",
+    "keywords": [
+        "php",
+        "php-jwt",
+        "JWT",
+        "JWS"
+    ],
+    "homepage": "https://github.com/deatil/php-jwt-ext",
+    "type": "library",
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "deatil",
+            "email": "deatil@github.com",
+            "homepage": "https://github.com/deatil",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "~8.2|~8.3",
+        "deatil/php-jwt": ">=0.0.6",
+        "phpseclib/phpseclib": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "11.5.56"
+    },
+    "autoload": {
+        "psr-4": {
+            "Deatil\\JWT\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Deatil\\JWT\\Tests\\": "tests"
+        }
+    }
+}
