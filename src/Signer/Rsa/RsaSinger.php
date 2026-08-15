@@ -19,7 +19,9 @@ abstract class RsaSinger extends BaseSigner
         $prikey = PublicKeyLoader::loadPrivateKey($key->getContent(), $key->getPassphrase());
         assert($prikey instanceof RSA);
 
-        $private = $prikey->withHash($this->getAlgorithm())->withPadding($this->getSignType());
+        $private = $prikey->withHash($this->getAlgorithm())
+            ->withMGFHash($this->getAlgorithm())
+            ->withPadding($this->getSignType());
         $sig = $private->sign($payload);
         return $sig;
     }
@@ -31,7 +33,9 @@ abstract class RsaSinger extends BaseSigner
         $pubkey = PublicKeyLoader::loadPublicKey($key->getContent());
         assert($pubkey instanceof RSA);
 
-        $public = $pubkey->withHash($this->getAlgorithm())->withPadding($this->getSignType());
+        $public = $pubkey->withHash($this->getAlgorithm())
+            ->withMGFHash($this->getAlgorithm())
+            ->withPadding($this->getSignType());
         $sig = $public->verify($payload, $expected);
         return $sig;
     }

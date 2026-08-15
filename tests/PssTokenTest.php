@@ -30,7 +30,7 @@ ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy
 7wIDAQAB
 -----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzI1NiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.3UEXZ9-Wc734qhJdSbZurHBMBvNkbtXzFxElrue1Utz60VJCFgOH8NWJ6JreDuk8sOLQETCM1G8Hx4kLZ5BJBGS_KCfqIQKAZok4PWIQ2oMtU0brZxouxpAupFOsLniGbQY_KgD9wf4GzX-IpSyzRV50CEdXOTMW3soI8hGZ_x5PQLGtRY9d7ITmZNhgGgWwZTMYAPTNij8K9jpgWNzie6Kt5EkiWjYYsXDEJUDTK-77KLBDdpH07B_K4Si3oNylfVB3nVgqALUz5DMAnYMCyFAZwVSYB8CM-g7odRcXKlwhfncjNmn-aFahM0sFflyIe3n9vE896gTjMP9SAQdQWA";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzI1NiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.PQcvzBEnuMtXYabbyhOHvyEFrZXPrGhQ00hsVK-AqlTIBz9y18OmH-k1NtcpSEOc2_0PjIhw1Gvyc--6FeFim-9iA-zIaxc9grk7_7-dO_69yBzSatcVcKm0tc2UvchgKVdKnsBWr-s5R5Ks_QJ0GyxN1HY724HrGnplxEDH2uszu6kPsWmRRVXMravIXKiJmQihKLn-2TfO_YL34go9nT3Lgpe30k4pwrqD63ak8IHpG3Gqx2_YSkPI0vbvzQfg-DlT3h1_mg3Zm3xFMV73NnBK_hndOp7KvPpMrTE1C_OIcWyTTLgDjOmdne1inNG73KTEHxUZsjsvBORUgYf8gA";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
@@ -107,7 +107,7 @@ uuk8YRF798dsPnNqloIge/Mm6N+RmzGSjlqfqQQg4dQn6eU706Azo/CdRPNXnf8U
 TQIDAQAB
 -----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzM4NCJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.P0mJu7Ft5QPx4wduKtpkkaKrFwFO52vKKxUQp5on87O18aPt5P7iR3E5xJQtNiJbMYqX07JQU5OQ1nRrrv-ga00F61Zz5HbMF4BU8b7ixViCLnIvovohGCv5_hREQ9zknbg28H_p-htiyn46pzuriphUwIZ_oMjQWjGq1FjkLsn4oZke6aNLm-sDmYKFsv9BYf_dCQsx9nLGLWNjvtWbCzgxCk3q4deoV4hgU6W3nUUKx9Se3xrJMRISh_MG6fnLyCQ5C5S508vdWJJ5_PT1vpcu05CITry_1dIxCe9Hlf4shYt_ctKoDz9E9iSX5S4WNau0Nib7fcOKrQe_Z_W3ug";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzM4NCJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.faZwvDtojLESWQOGg9MXc9qezX_aPOD9Tl2MPYRUn59fT3ofJX7-lnJYD52vlIhdjwaH2sD96HZS23XJjsovckQMG6x5X8tByZNiE13avs72xod_0WXx-jWjjXc0ftR7ILpLu4NeoNINQvBZY1k4IdqFmp85Lkh6wFtjWm3t_6Fl7OiNSR7JoEp3JIquC-5xRrJZ3Gan3ZrXXQ0UyzkEINMiUW0Up_8G37ixF4U-1-pu5oofp5sOYW1SmmxMlE43j1SW68x8YppUy3yibC1D8h9sRYeBZdEgweZRDOhkfvxnDl82ls2GH7z1igYs_-xUYHAI1iT5DNsJY0UijxJlIw";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
@@ -168,6 +168,7 @@ TQIDAQAB
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
+        // self::assertSame("joe", $token->toString());
     }
 
     public function testPS512Check(): void
@@ -188,7 +189,7 @@ hs0KiBaQIIv4F2vl/60Wzr+CwmqfXAv19kdCmIRw7zsu6ygm8cUsFmk5NiojY+F/
 6t5Y7LwPPRAKY3HotqrvgAkCAwEAAQ==
 -----END PUBLIC KEY-----";
 
-        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzUxMiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.B1jdZY3WIYh20jvjGEd_KTxMUrYmjRzGMsfSlXlpDaPUzNMUy7hhqCmSWHLUuROMQGrzZw4on3Dycp4RNBjOcqlCv0FT7cNKRwICwA3goOlfJ5D1Wnyt22SFrBcqyH0Ju-uv0B8QB6WjUdWhZIWR2u9esO3u2bcT3Z4ZL_1x01IveFPWLJpzzxKNL66MX376afv9t8fe19uTyLruT60t3tR3uAOoFxuEIVvzhGjSBPB124CZMf1SSAKwZ6sbm22OrhBIOqw9adYmWqqXjYCvbztp985joAJiYm2gPY3Zr7PXXyoR6h-_jSABjFiGkFoULljfTui8voAqFo3XphWcmNGylYIKlx2DQXofZ9iY9lhFHeGvuW2rgdKR07VLOiJlRoZZ9gHeVEvt2z8RQ4eXMoDKe2Cc40KV1L9fnpsTFFzqEh3ebl5g5DX0snGGWjp6egnPucvyTUwVwDTMwdgCmFcKgQeAgHBetdmUJQ2aMknFyokTsap8lijbeQGsYPh5kltRAUfuwzo3f3uNyhEHiFuHH0-ZItNOijD6F2-5aK3eOJof9o5QTskb8LyPosKaGnvFI6YcGy70SIPjtXNQRG6_y6i4BHaqv6HnHfKvUyDGO2Oa3fJzKIGReFXOhE-ZgPmOCVInE_VCDr0Az56kHQavEpzj63h8X0Q-LumPGX8";
+        $tokenStr = "eyJ0eXAiOiJKV1QiLCJhbGciOiJQUzUxMiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODAsImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.xhs6Uz78FiOMLdK-lAmrb1uURbZYFp2ZRztKYYYWAQ8ypnjHi8vzX19Nx-RmpgvY8ZUYd-Hk7jkyNHRyvb4MvZ2WiL3dq9gNaYZ38c_u75bMTvdI7LwCDzvHz2_6uG0_BRA4Jc-sopkSq7kRbYmuy_FBnLr8QjInPATb8Ly8Qkqc5wWSgNnOaFbpEH4kpVaSEgEIOD5QvGa5YVTEWrRzUKBdyB77WWfTyA8EbYMN1cchro-U0gyvdXyOXNYzdgJOn_0vtvMqEj3i22watZzpbl26PnhL35V93K91b2S4D8jicQaX4-ODJPkyNwwYFKAxT0NOTOVoYFYYUyeZfD7HI64Apr8jE7eY07vmg8B4jz6DSbmANFsvXejlP7i2WQ0WAkpmq9K-v6ir_BFrB4mSRkOq-Q34fFgciUM79DW0KSD-BD_oLcngx8G7p71u76cYELT17ng7Y8jAYzr912BV-2qNq5HBf6Ww2qkfYwbmZ7BxTuc8EbGjDoj0RL5DKWM4ZOogsLKSbcF9Q2FchUq4dv0EE0x_HDUqhKlI3z-k2bgM5SFCmanbmrwqDp3J4GABoR2ffyZ-ro0Re8QchpMcgXv8f5rYX4Bv55yMTAN8a5g4OSi96B6X1yubUbJE4h6MXn0xF2jvXjlNA_AzCYq2oRfAn6yOTbzJFnFxtBpk1Po";
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
@@ -278,6 +279,7 @@ hs0KiBaQIIv4F2vl/60Wzr+CwmqfXAv19kdCmIRw7zsu6ygm8cUsFmk5NiojY+F/
 
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("joe", $token->claims()->get('iss'));
+        // self::assertSame("joe", $token->toString());
     }
 
 }
