@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Deatil\JWT\Tests;
 
 use PHPUnit\Framework\TestCase;
+use phpseclib3\Crypt\RSA;
+use phpseclib3\Crypt\PublicKeyLoader;
 
 use DateTimeImmutable;
 use Deatil\JWT\Facade;
@@ -15,8 +17,6 @@ use Deatil\JWT\Key\RsaKey;
 
 class PssTokenTest extends TestCase
 {
-    // phpseclib3 verify have not use 'pss_salt_length_auto' set,
-    // so pss can not check std token
     public function testPS256Check(): void
     {
         $signer = new PS256();
@@ -282,7 +282,8 @@ hs0KiBaQIIv4F2vl/60Wzr+CwmqfXAv19kdCmIRw7zsu6ygm8cUsFmk5NiojY+F/
         // self::assertSame("joe", $token->toString());
     }
 
-    // add 'pssSaltLengthAuto' setting and test success.
+    // phpseclib3 verify have not use 'pss_salt_length_auto' set,
+    // so pss can not check std token
     public function atestPS256Check3(): void
     {
         $signer = new PS256();
@@ -299,5 +300,29 @@ ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy7wIDAQAB
         $token = Facade::parse($signer, $tokenStr, RsaKey::parsePublicKeyPEM($pubkey));
         self::assertSame("bar", $token->claims()->get('foo'));
     }
-    
+
+    public function atestPS384Check22(): void
+    {
+        $pubkeyPEM = "-----BEGIN PUBLIC KEY-----
+MIIBCgKCAQEA4f5wg5l2hKsTeNem/V41fGnJm6gOdrj8ym3rFkEU/wT8RDtnSgFEZOQpHEgQ
+7JL38xUfU0Y3g6aYw9QT0hJ7mCpz9Er5qLaMXJwZxzHzAahlfA0icqabvJOMvQtzD6uQv6wP
+EyZtDTWiQi9AXwBpHssPnpYGIn20ZZuNlX2BrClciHhCPUIIZOQn/MmqTD31jSyjoQoV7Mhh
+MTATKJx2XrHhR+1DcKJzQBSTAGnpYVaqpsARap+nwRipr3nUTuxyGohBTSmjJ2usSeQXHI3b
+ODIRe1AuTyHceAbewn8b462yEWKARdpd9AjQW5SIVPfdsz5B6GlYQ5LdYKtznTuy7wIDAQAB
+-----END PUBLIC KEY-----";
+        $msg = "eyJhbGciOiJQUzI1NiIsInR5cCI6IkpXVCJ9.eyJmb28iOiJiYXIifQ";
+        $signed = base64_decode("PPG4xyDVY8ffp4CcxofNmsTDXsrVG2npdQuibLhJbv4ClyPTUtR5giNSvuxo03kB6I8VXVr0Y9X7UxhJVEoJOmULAwRWaUsDnIewQa101cVhMa6iR8X37kfFoiZ6NkS+c7henVkkQWu2HtotkEtQvN5hFlk8IevXXPmvZlhQhwzB1sGzGYnoi1zOfuL98d3BIjUjtlwii5w6gYG2AEEzp7HnHCsb3jIwUPdq86Oe6hIFjtBwduIK90ca4UqzARpcfwxHwVLMpatKask00AgGVI0ysdk0BLMjmLutquD03XbThHScC2C2/Pp4cHWgMzvbgLU2RYYZcZRKr46QeNgz9w==");
+
+        $pubkey = PublicKeyLoader::loadPublicKey($pubkeyPEM);
+        assert($pubkey instanceof RSA);
+
+        $public = $pubkey->withHash('sha256')
+            ->withMGFHash('sha256')
+            // ->withPssSaltLengthAuto(false)
+            ->withPadding(RSA::SIGNATURE_PSS);
+        $sig = $public->verify($msg, $signed);
+
+        self::assertTrue($sig);
+    }
+
 }

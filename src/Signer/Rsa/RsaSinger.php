@@ -14,7 +14,7 @@ use function assert;
 
 abstract class RsaSinger extends BaseSigner
 {
-    public function createHash(string $payload, Key $key): string
+    public function createSignature(string $payload, Key $key): string
     {
         $prikey = PublicKeyLoader::loadPrivateKey($key->getContent(), $key->getPassphrase());
         assert($prikey instanceof RSA);
@@ -28,7 +28,7 @@ abstract class RsaSinger extends BaseSigner
 
     // phpseclib3 verify have not use 'pss_salt_length_auto' set,
     // so pss can not check std token
-    public function doVerify(string $expected, string $payload, Key $key): bool
+    public function verifySignature(string $expected, string $payload, Key $key): bool
     {
         $pubkey = PublicKeyLoader::loadPublicKey($key->getContent());
         assert($pubkey instanceof RSA);

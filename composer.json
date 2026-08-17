@@ -20,7 +20,7 @@
     ],
     "require": {
         "php": "~8.2|~8.3",
-        "deatil/php-jwt": ">=0.0.6",
+        "deatil/php-jwt": ">=0.1.1",
         "phpseclib/phpseclib": "^3.0"
     },
     "require-dev": {
