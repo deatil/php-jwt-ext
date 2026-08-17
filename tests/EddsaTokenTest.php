@@ -7,8 +7,8 @@ use PHPUnit\Framework\TestCase;
 
 use DateTimeImmutable;
 use Deatil\JWT\Facade;
-use Deatil\JWT\Signer\Eddsa;
-use Deatil\JWT\Signer\Ed25519;
+use Deatil\JWT\Signer\EdDSA;
+use Deatil\JWT\Signer\ED25519;
 use Deatil\JWT\Key\InMemory;
 use Deatil\JWT\Key\EddsaKey;
 
@@ -16,7 +16,7 @@ class EddsaTokenTest extends TestCase
 {
     public function testEddsaCheck(): void
     {
-        $signer = new Eddsa();
+        $signer = new EdDSA();
         $prikey = "-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEIEFMEZrmlYxczXKFxIlNvNGR5JQvDhTkLovJYxwQd3ua
 -----END PRIVATE KEY-----";
@@ -42,7 +42,7 @@ MCowBQYDK2VwAyEAWH7z6hpYqvPns2i4n9yymwvB3APhi4LyQ7iHOT6crtE=
 
     public function testEddsaCheck2(): void
     {
-        $signer = new Ed25519();
+        $signer = new ED25519();
         $pubkey = "-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAWH7z6hpYqvPns2i4n9yymwvB3APhi4LyQ7iHOT6crtE=
 -----END PUBLIC KEY-----";
