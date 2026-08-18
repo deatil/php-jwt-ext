@@ -19,7 +19,7 @@
         }
     ],
     "require": {
-        "php": "~8.2|~8.3",
+        "php": ">=8.2",
         "deatil/php-jwt": ">=0.1.1",
         "phpseclib/phpseclib": "^3.0"
     },
@@ -27,6 +27,9 @@
         "phpunit/phpunit": "11.5.56"
     },
     "autoload": {
+        "files": [
+            "phpseclib/PublicKey.php"
+        ],
         "psr-4": {
             "Deatil\\JWT\\": "src"
         }

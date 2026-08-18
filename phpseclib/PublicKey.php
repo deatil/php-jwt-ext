@@ -34,6 +34,22 @@ final class PublicKey extends RSA implements Common\PublicKey
     use Common\Traits\Fingerprint;
 
     /**
+     * PSS find salt auto
+     */
+    protected bool $pssSaltLengthAuto = true;
+
+    /**
+     * @psalm-api
+     */
+    public function withPssSaltLengthAuto(bool $status = true): static
+    {
+        $new = clone $this;
+        $new->pssSaltLengthAuto = $status;
+
+        return $new;
+    }
+
+    /**
      * Exponentiate
      *
      * @param BigInteger $x
@@ -213,15 +229,6 @@ final class PublicKey extends RSA implements Common\PublicKey
         return hash_equals($em, $em2);
     }
 
-    protected $pssSaltLengthAuto = true;
-
-    public function withPssSaltLengthAuto($status = true)
-    {
-        $this->pssSaltLengthAuto = $status;
-
-        return $this;
-    }
-  
     /**
      * EMSA-PSS-VERIFY
      *
@@ -258,12 +265,13 @@ final class PublicKey extends RSA implements Common\PublicKey
         $dbMask = $this->mgf1($h, $emLen - $this->hLen - 1);
         $db = $maskedDB ^ $dbMask;
         $db[0] = ~chr(256 - (1 << ($emBits & 7))) & $db[0];
-        
+
         if ($this->pssSaltLengthAuto) {
-            $pslen = mb_stripos($db, chr(0x01), 0, 'UTF-8');
+            $pslen = mb_strpos($db, chr(0x01), 0, 'UTF-8');
             if ($pslen === false) {
                 return false;
             }
+
             $sLen = strlen($db) - $pslen -1;
         }
 
