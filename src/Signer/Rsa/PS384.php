@@ -4,7 +4,7 @@ declare (strict_types = 1);
 
 namespace Deatil\JWT\Signer\Rsa;
 
-use phpseclib3\Crypt\Rsa;
+use phpseclib4\Crypt\Rsa;
 
 /**
  * Signer for RSA-PSS SHA-384

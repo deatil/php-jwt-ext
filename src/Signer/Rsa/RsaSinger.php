@@ -7,8 +7,8 @@ namespace Deatil\JWT\Signer\Rsa;
 use Deatil\JWT\Contracts\Key;
 use Deatil\JWT\Signer\BaseSigner;
 
-use phpseclib3\Crypt\RSA;
-use phpseclib3\Crypt\PublicKeyLoader;
+use phpseclib4\Crypt\RSA;
+use phpseclib4\Crypt\PublicKeyLoader;
 
 use function assert;
 
@@ -16,7 +16,7 @@ abstract class RsaSinger extends BaseSigner
 {
     public function createSignature(string $payload, Key $key): string
     {
-        $prikey = PublicKeyLoader::loadPrivateKey($key->getContent(), $key->getPassphrase());
+        $prikey = PublicKeyLoader::loadPrivateKey($key->getContent(), $key->getPassphrase() ?? null);
         assert($prikey instanceof RSA);
 
         $private = $prikey->withHash($this->getAlgorithm())
@@ -26,8 +26,6 @@ abstract class RsaSinger extends BaseSigner
         return $sig;
     }
 
-    // phpseclib3 verify have not use 'pss_salt_length_auto' set,
-    // so pss can not check std token
     public function verifySignature(string $expected, string $payload, Key $key): bool
     {
         $pubkey = PublicKeyLoader::loadPublicKey($key->getContent());

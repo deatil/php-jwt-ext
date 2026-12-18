@@ -3,6 +3,11 @@
 A [php-jwt](http://github.com/deatil/php-jwt) extend for php.
 
 
+## Env
+
+* PHP platform: php-64bit
+
+
 ## Installation
 
 you can install it using [Composer](http://getcomposer.org).
@@ -89,6 +94,11 @@ The JWT library have signers:
  - `PS256`: Deatil\JWT\Signer\Rsa\PS256
  - `PS384`: Deatil\JWT\Signer\Rsa\PS384
  - `PS512`: Deatil\JWT\Signer\Rsa\PS512
+
+ - `ML-DSA-44`: Deatil\JWT\Signer\Mldsa\MLDSA44
+ - `ML-DSA-65`: Deatil\JWT\Signer\Mldsa\MLDSA65
+ - `ML-DSA-87`: Deatil\JWT\Signer\Mldsa\MLDSA87
+
 
 ### Sign PublicKey
 

@@ -6,14 +6,14 @@ namespace Deatil\JWT\Key;
 
 use Deatil\JWT\Contracts\Key;
 use Deatil\JWT\Key\InMemory;
-use phpseclib3\Crypt\PublicKeyLoader;
+use phpseclib4\Crypt\PublicKeyLoader;
 
 final class EddsaKey
 {
-    public static function parsePrivateKeyPEM($key, $password = false): Key
+    public static function parsePrivateKeyPEM($key, ?string $password = null): Key
     {
         $prikey = PublicKeyLoader::loadPrivateKey($key, $password);
-        $newkey = $prikey->withPassword(false)->toString('libsodium');
+        $newkey = $prikey->withPassword()->toString('libsodium');
 
         return InMemory::plainText($newkey);
     }

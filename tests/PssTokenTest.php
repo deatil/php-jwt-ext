@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace Deatil\JWT\Tests;
 
 use PHPUnit\Framework\TestCase;
-use phpseclib3\Crypt\RSA;
-use phpseclib3\Crypt\PublicKeyLoader;
+use phpseclib4\Crypt\RSA;
+use phpseclib4\Crypt\PublicKeyLoader;
 
 use DateTimeImmutable;
 use Deatil\JWT\Facade;

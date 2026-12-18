@@ -6,14 +6,14 @@ namespace Deatil\JWT\Key;
 
 use Deatil\JWT\Contracts\Key;
 use Deatil\JWT\Key\InMemory;
-use phpseclib3\Crypt\PublicKeyLoader;
+use phpseclib4\Crypt\PublicKeyLoader;
 
 final class RsaKey
 {
-    public static function parsePrivateKeyPEM($key, $password = false): Key
+    public static function parsePrivateKeyPEM($key, ?string $password = null): Key
     {
         $prikey = PublicKeyLoader::loadPrivateKey($key, $password);
-        $newkey = $prikey->withPassword(false)->toString('PKCS1');
+        $newkey = $prikey->withPassword()->toString('PKCS1');
 
         return InMemory::plainText($newkey);
     }
